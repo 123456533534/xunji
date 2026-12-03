@@ -112,7 +112,8 @@
 
 ### 2.1 获取应用
 
-从 [GitHub Releases](https://github.com/123456533534/VirtGO-1.12.3/releases) 下载 APK 安装。  
+从 [GitHub Releases](https://github.com/123456533534/xunji/releases) 下载 APK 安装，当前最新版本为 [v1.1.1](https://github.com/123456533534/xunji/releases/tag/v1.1.1)（含 ARM64 安装包）。  
+也可直接从仓库根目录获取安装包。  
 **本 fork 不提供应用内自动更新检查**，新版本请回到本仓库 Releases 获取。
 
 ### 2.2 配置权限
