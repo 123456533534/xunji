@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 地图类型小胶囊文字色：选中青色，未选中次级灰 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="@color/v2_accent" />
+    <item android:state_selected="true" android:color="@color/v2_accent" />
+    <item android:color="@color/v2_text_secondary" />
+</selector>

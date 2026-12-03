@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 方案2 卡片：纯白 + 18dp 圆角，不描边，层次由 elevation 提供 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/v2_radius_card" />
+    <solid android:color="@color/v2_card" />
+</shape>

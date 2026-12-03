@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 欢迎页背景：深青渐变（上深 → 中间偏亮 → 下深） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/welcome_bg_start"
+        android:centerColor="@color/welcome_bg_mid"
+        android:endColor="@color/welcome_bg_end"
+        android:type="linear" />
+</shape>

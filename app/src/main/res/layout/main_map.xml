@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    tools:context=".MainActivity"
+    tools:showIn="@layout/main_content">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/dark_bg">
+
+        <!-- 百度地图：id 与所有交互一行未改 -->
+        <com.baidu.mapapi.map.MapView
+            android:id="@+id/bdMapView"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- 点/画模式切换已迁到 main_content 的 v2_top_card 内（方案2 顶部一体化卡片） -->
+
+        <!-- 地图类型胶囊 chips：原有 mapNormal/mapSatellite 保留，新增夜间 chip -->
+        <RadioGroup
+            android:id="@+id/RadioGroupMapType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="100dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/mapNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:button="@null"
+                android:checked="true"
+                android:gravity="center"
+                android:minHeight="32dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:background="@drawable/v2_bg_pill_small"
+                android:text="@string/chip_map_normal"
+                android:textColor="@color/v2_pill_text_color"
+                android:textSize="12sp" />
+
+            <RadioButton
+                android:id="@+id/mapSatellite"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:button="@null"
+                android:gravity="center"
+                android:minHeight="32dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:background="@drawable/v2_bg_pill_small"
+                android:text="@string/chip_map_satellite"
+                android:textColor="@color/v2_pill_text_color"
+                android:textSize="12sp" />
+
+            <RadioButton
+                android:id="@+id/chip_map_night"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:button="@null"
+                android:gravity="center"
+                android:minHeight="32dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:background="@drawable/v2_bg_pill_small"
+                android:text="@string/chip_map_night"
+                android:textColor="@color/v2_pill_text_color"
+                android:textSize="12sp" />
+        </RadioGroup>
+
+        <!-- 方案2 右侧工具列：原四个圆钮并进一个白色纵向胶囊容器，减少浮层叠加 -->
+        <LinearLayout
+            android:id="@+id/v2_map_tools"
+            android:layout_width="@dimen/v2_tool_width"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/route_info_bar"
+            android:layout_alignParentEnd="true"
+            android:layout_marginBottom="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/v2_bg_tool_pill"
+            android:clipToOutline="true"
+            android:elevation="6dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/input_pos"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/v2_tool_item_height"
+                android:background="?attr/selectableItemBackground"
+                android:contentDescription="@string/input_button"
+                android:padding="14dp"
+                android:theme="@style/RippleWhite"
+                app:srcCompat="@drawable/ic_input"
+                app:tint="@color/v2_accent" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@color/v2_line" />
+
+            <ImageButton
+                android:id="@+id/cur_position"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/v2_tool_item_height"
+                android:background="?attr/selectableItemBackground"
+                android:contentDescription="@string/cur_position"
+                android:padding="14dp"
+                android:theme="@style/RippleWhite"
+                app:srcCompat="@drawable/ic_home_position"
+                app:tint="@color/v2_accent" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@color/v2_line" />
+
+            <ImageButton
+                android:id="@+id/zoom_in"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/v2_tool_item_height"
+                android:background="?attr/selectableItemBackground"
+                android:contentDescription="@string/zoom_in"
+                android:padding="14dp"
+                android:theme="@style/RippleWhite"
+                app:srcCompat="@drawable/ic_zoom_in"
+                app:tint="@color/v2_accent" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@color/v2_line" />
+
+            <ImageButton
+                android:id="@+id/zoom_out"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/v2_tool_item_height"
+                android:background="?attr/selectableItemBackground"
+                android:contentDescription="@string/zoom_out"
+                android:padding="14dp"
+                android:theme="@style/RippleWhite"
+                app:srcCompat="@drawable/ic_zoom_out"
+                app:tint="@color/v2_accent" />
+        </LinearLayout>
+
+        <!-- 开始模拟：贴路线卡上方 16dp、左 16dp，与右侧工具列底部同一水平线 -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/faBtnStart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/route_info_bar"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="@null"
+            app:backgroundTint="@color/v2_accent"
+            app:elevation="6dp"
+            app:pressedTranslationZ="12dp"
+            app:srcCompat="@drawable/ic_position"
+            app:tint="@color/v2_white" />
+
+        <!-- 多点路线：信息条 + 操作按钮行（替换原「当前选中位置」栏位，置于底部） -->
+        <!-- 多点路线：统计三栏 + 操作按钮（V2 秩序卡片） -->
+        <LinearLayout
+            android:id="@+id/route_info_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/v2_bg_card_outlined"
+            android:elevation="0dp"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.04"
+                        android:text="@string/route_stat_added"
+                        android:textColor="@color/v2_text_tertiary"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_route_info"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/v2_text_primary"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginBottom="4dp"
+                            android:text="@string/route_stat_points_unit"
+                            android:textColor="@color/v2_text_tertiary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:background="@color/v2_line" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.04"
+                        android:text="@string/route_stat_distance"
+                        android:textColor="@color/v2_text_tertiary"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_route_distance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/v2_text_primary"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginBottom="4dp"
+                            android:text="@string/route_stat_distance_unit"
+                            android:textColor="@color/v2_text_tertiary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 第三栏：圈数，仅闭环时显示（显隐逻辑沿用原 route_loops_row） -->
+                <LinearLayout
+                    android:id="@+id/route_loops_row"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@color/v2_line" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.04"
+                            android:text="@string/route_loops_label"
+                            android:textColor="@color/v2_text_tertiary"
+                            android:textSize="11sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <EditText
+                                android:id="@+id/et_route_loops"
+                                android:layout_width="48dp"
+                                android:layout_height="36dp"
+                                android:background="@android:color/transparent"
+                                android:gravity="center_vertical|start"
+                                android:hint="@string/route_loops_hint"
+                                android:inputType="number"
+                                android:maxLength="2"
+                                android:paddingStart="0dp"
+                                android:paddingEnd="0dp"
+                                android:text="1"
+                                android:textColor="@color/v2_text_primary"
+                                android:textColorHint="@color/v2_text_tertiary"
+                                android:textSize="28sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginBottom="4dp"
+                                android:text="@string/route_stat_loops_unit"
+                                android:textColor="@color/v2_text_tertiary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_route_closed_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/v2_accent"
+                android:textSize="11sp"
+                android:visibility="gone" />
+
+            <!-- 第一行：导航主行动，满宽（视觉稿：卡内单条 CTA，不叠第二层胶囊）
+                 统一用 TextView：不受 Button 默认样式的 minHeight / 内边距 / 字体度量影响 -->
+            <TextView
+                android:id="@+id/btn_route_nav"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/v2_bg_btn_primary"
+                android:elevation="0dp"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/route_nav"
+                android:textColor="@color/v2_white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 第二行：四个无框文字项
+                 彻底化：固定 44dp + 几何居中 + 关字体内边距 + 禁基线对齐，
+                 字体缩放 1.0~1.3、任意 ROM 字体都不会再上下漂；
+                 窄屏（如 360dp）六字放不下时靠 autosize 缩字号，不折行不位移 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_route_undo"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/route_undo"
+                    android:textColor="@color/v2_btn_text_dark"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btn_route_clear"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/route_clear"
+                    android:textColor="@color/v2_btn_text_dark"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btn_route_favorite"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:enabled="false"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/route_favorite_line"
+                    android:textColor="@color/v2_btn_text_color"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btn_route_open_favorites"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/route_open_favorites"
+                    android:textColor="@color/v2_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:gravity="center_horizontal|center_vertical"
+            android:textSize="10sp"
+            android:text="@string/app_statement"
+            android:visibility="gone"
+            tools:ignore="SmallSp" />
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
